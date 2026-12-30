@@ -30,13 +30,13 @@ public abstract class VelvetyModuleImpl implements VelvetyModule, Listener {
         initConfig();
         if (!this.enabled) return;
         Bukkit.getPluginManager().registerEvents(this, VelvetyExtras.instance());
-        MessageUtils.log(MessageType.SUCCESS, this.name() + " module is enabled");
+        if(configManager.logModulesStatus) MessageUtils.log(MessageType.SUCCESS, this.name() + " module is enabled");
     }
 
     @Override
     public void disable() {
         HandlerList.unregisterAll(this);
-        MessageUtils.log(MessageType.SUCCESS, this.name() + " module is disabled");
+        if(configManager.logModulesStatus) MessageUtils.log(MessageType.SUCCESS, this.name() + " module is disabled");
     }
 
     private void initConfig() {

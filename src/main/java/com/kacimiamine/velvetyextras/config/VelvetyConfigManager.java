@@ -11,17 +11,23 @@ import java.io.IOException;
 
 public class VelvetyConfigManager {
 
+    private final YamlConfiguration config;
     private final File modulesConfigFolder;
     private final int version;
 
     public VelvetyConfigManager() {
         VelvetyExtras plugin = VelvetyExtras.instance();
         File configPath = new File(plugin.getDataFolder(), "config.yml");
-        YamlConfiguration config = new YamlConfiguration();
+        this.config = new YamlConfiguration();
         this.modulesConfigFolder = new File(plugin.getDataFolder(), "modules");
         this.version = getInt(config, "config-version", 1);
         config.set("config-version", 1);
+        initConfig(config, configPath);
+    }
+
+    private void initConfig(YamlConfiguration config, File configPath) {
         loadConfig(config, configPath);
+        loadConfigValues();
         saveConfig(config, configPath);
         createModulesFolder();
     }
@@ -69,5 +75,11 @@ public class VelvetyConfigManager {
         if (config.isSet(path)) return config.getInt(path);
         config.set(path, def);
         return def;
+    }
+
+    // CONFIG
+    public boolean logModulesStatus = true;
+    private void loadConfigValues() {
+        this.logModulesStatus = getBoolean(this.config, "log-modules-status", this.logModulesStatus);
     }
 }
