@@ -5,12 +5,15 @@ import com.kacimiamine.velvetyextras.VelvetyExtras;
 import com.kacimiamine.velvetyextras.config.VelvetyConfigManager;
 import com.kacimiamine.velvetyextras.util.MessageType;
 import com.kacimiamine.velvetyextras.util.MessageUtils;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.event.HandlerList;
+import org.bukkit.event.Listener;
 
 import java.io.File;
 
 @AutoService(VelvetyModule.class)
-public class VelvetyModuleImpl implements VelvetyModule {
+public class VelvetyModuleImpl implements VelvetyModule, Listener {
 
     private final VelvetyConfigManager configManager = VelvetyExtras.configManager();
     private YamlConfiguration config;
@@ -34,11 +37,13 @@ public class VelvetyModuleImpl implements VelvetyModule {
     public void enable() {
         initConfig();
         if (!this.enabled) return;
+        Bukkit.getPluginManager().registerEvents(this, VelvetyExtras.instance());
         MessageUtils.log(MessageType.SUCCESS, this.name() + " module is enabled");
     }
 
     @Override
     public void disable() {
+        HandlerList.unregisterAll(this);
         MessageUtils.log(MessageType.SUCCESS, this.name() + " module is disabled");
     }
 
