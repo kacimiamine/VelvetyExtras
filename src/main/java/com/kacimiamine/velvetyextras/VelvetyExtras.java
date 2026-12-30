@@ -1,5 +1,7 @@
 package com.kacimiamine.velvetyextras;
 
+import com.kacimiamine.velvetyextras.services.VelvetyModuleManager;
+import com.kacimiamine.velvetyextras.util.MessageType;
 import com.kacimiamine.velvetyextras.util.MessageUtils;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -11,13 +13,15 @@ public final class VelvetyExtras extends JavaPlugin {
     @Override
     public void onEnable() {
         plugin = this;
+        VelvetyModuleManager.loadModules(this.getClassLoader());
 
-        MessageUtils.log(MessageUtils.MessageType.SUCCESS, "VelvetyExtras is successfully enabled");
+        MessageUtils.log(MessageType.SUCCESS, "VelvetyExtras is successfully enabled");
     }
 
     @Override
     public void onDisable() {
-        MessageUtils.log(MessageUtils.MessageType.SUCCESS, "VelvetyExtras is successfully disabled");
+        VelvetyModuleManager.unloadModules();
+        MessageUtils.log(MessageType.SUCCESS, "VelvetyExtras is successfully disabled");
     }
 
     public static VelvetyExtras instance() {

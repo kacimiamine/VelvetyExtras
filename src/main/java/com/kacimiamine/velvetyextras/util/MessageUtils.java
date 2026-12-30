@@ -11,14 +11,6 @@ public class MessageUtils {
     private static final ComponentLogger LOGGER = ComponentLogger.logger("VelvetyExtras");
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    public enum MessageType {
-        INFO,
-        WARN,
-        ERROR,
-        SUCCESS,
-        DEFAULT
-    }
-
     public static void log(MessageType type, String message) {
         String color = switch (type) {
             case INFO -> "#48cae4";
