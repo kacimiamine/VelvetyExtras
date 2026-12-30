@@ -11,7 +11,7 @@ public class MessageUtils {
     private static final ComponentLogger LOGGER = ComponentLogger.logger("VelvetyExtras");
     private static final MiniMessage MM = MiniMessage.miniMessage();
 
-    public static void log(MessageType type, String message) {
+    public static Component convertToComponent(MessageType type, String message) {
         String color = switch (type) {
             case INFO -> "#48cae4";
             case WARN -> "#fdc500";
@@ -20,7 +20,11 @@ public class MessageUtils {
             case DEFAULT -> "#ffffff";
         };
 
-        Component component = MM.deserialize(PREFIX + "<color:" + color + ">" + message + "</color>");
+        return MM.deserialize(PREFIX + "<color:" + color + ">" + message + "</color>");
+    }
+
+    public static void log(MessageType type, String message) {
+        Component component = convertToComponent(type, message);
 
         switch (type) {
             case INFO, SUCCESS, DEFAULT -> LOGGER.info(component);

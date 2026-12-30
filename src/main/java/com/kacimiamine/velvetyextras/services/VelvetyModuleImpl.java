@@ -33,6 +33,7 @@ public class VelvetyModuleImpl implements VelvetyModule {
     @Override
     public void enable() {
         initConfig();
+        if (!this.enabled) return;
         MessageUtils.log(MessageType.SUCCESS, this.name() + " module is enabled");
     }
 
