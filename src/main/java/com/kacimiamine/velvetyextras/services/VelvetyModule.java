@@ -17,4 +17,16 @@ public interface VelvetyModule {
      * Disable this module.
      */
     void disable();
+
+    /**
+     * Get the module name
+     * @return The module name
+     */
+    String name();
+
+    /**
+     * Get the module's config file name
+     * @return The config file name
+     */
+    String configName();
 }
