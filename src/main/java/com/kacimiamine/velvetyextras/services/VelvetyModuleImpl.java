@@ -1,6 +1,5 @@
 package com.kacimiamine.velvetyextras.services;
 
-import com.google.auto.service.AutoService;
 import com.kacimiamine.velvetyextras.VelvetyExtras;
 import com.kacimiamine.velvetyextras.config.VelvetyConfigManager;
 import com.kacimiamine.velvetyextras.util.MessageType;
@@ -12,21 +11,14 @@ import org.bukkit.event.Listener;
 
 import java.io.File;
 
-@AutoService(VelvetyModule.class)
-public class VelvetyModuleImpl implements VelvetyModule, Listener {
+public abstract class VelvetyModuleImpl implements VelvetyModule, Listener {
 
     private final VelvetyConfigManager configManager = VelvetyExtras.configManager();
     private YamlConfiguration config;
 
-    @Override
-    public String name() {
-        return "Module implementation";
-    }
+    public abstract String name();
 
-    @Override
-    public String configName() {
-        return "default.yml";
-    }
+    public abstract String configName();
 
     @Override
     public boolean isEnabled() {
