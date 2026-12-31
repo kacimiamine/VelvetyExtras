@@ -77,6 +77,12 @@ public class VelvetyConfigManager {
         return def;
     }
 
+    public String getString(YamlConfiguration config, String path, String def) {
+        if (config.isSet(path)) return config.getString(path);
+        config.set(path, def);
+        return def;
+    }
+
     // CONFIG
     public boolean logModulesStatus = true;
     private void loadConfigValues() {

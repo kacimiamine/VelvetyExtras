@@ -55,6 +55,10 @@ public abstract class VelvetyModuleImpl implements VelvetyModule, Listener {
         return configManager.getInt(config, path, def);
     }
 
+    protected String getString(String path, String def) {
+        return configManager.getString(config, path, def);
+    }
+
     // CONFIG
     protected boolean enabled = true;
     protected void loadConfigValues() {

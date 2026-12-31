@@ -12,6 +12,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 
+import java.util.List;
+
 @AutoService(VelvetyModule.class)
 public class MendingModule extends VelvetyModuleImpl {
 
@@ -27,11 +29,19 @@ public class MendingModule extends VelvetyModuleImpl {
 
     // CONFIG
     private boolean mendingVillagerTradesEnable = true;
+    private boolean mendingVillagerTradesReplace = false;
+    private String mendingVillagerTradesReplaceItem = "BOOKSHELF";
+    private int mendingVillagerTradesReplaceItemCount = 1;
+    private int mendingVillagerTradesReplaceItemPrice = 3;
 
     @Override
     protected void loadConfigValues() {
         super.loadConfigValues();
-        mendingVillagerTradesEnable = getBoolean("mending.villager-trades.enable", mendingVillagerTradesEnable);
+        mendingVillagerTradesEnable = getBoolean("mending.villager-trades.enabled", mendingVillagerTradesEnable);
+        mendingVillagerTradesReplace = getBoolean("mending.villager-trades.replace.enabled", mendingVillagerTradesReplace);
+        mendingVillagerTradesReplaceItem = getString("mending.villager-trades.replace.item", mendingVillagerTradesReplaceItem).toUpperCase();
+        mendingVillagerTradesReplaceItemCount = Math.max(0, getInt("mending.villager-trades.replace.count", mendingVillagerTradesReplaceItemCount));
+        mendingVillagerTradesReplaceItemPrice = Math.max(0, getInt("mending.villager-trades.replace.price", mendingVillagerTradesReplaceItemPrice));
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -42,6 +52,17 @@ public class MendingModule extends VelvetyModuleImpl {
         EnchantmentStorageMeta meta = (EnchantmentStorageMeta) result.getItemMeta();
         if (meta == null) return;
         if (!meta.hasStoredEnchant(Enchantment.MENDING) || mendingVillagerTradesEnable) return;
-        event.setCancelled(true);
+        if (!mendingVillagerTradesReplace) {
+            event.setCancelled(true);
+            return;
+        }
+
+        Material replaceItemMaterial = Material.matchMaterial(mendingVillagerTradesReplaceItem);
+        if (replaceItemMaterial == null) return;
+        ItemStack replaceItem = new ItemStack(replaceItemMaterial, mendingVillagerTradesReplaceItemCount);
+        MerchantRecipe newRecipe = new MerchantRecipe(replaceItem, recipe.getUses(), recipe.getMaxUses(),
+                recipe.hasExperienceReward(), recipe.getVillagerExperience(), recipe.getPriceMultiplier());
+        newRecipe.setIngredients(List.of(new ItemStack(Material.EMERALD, mendingVillagerTradesReplaceItemPrice)));
+        event.setRecipe(newRecipe);
     }
 }
