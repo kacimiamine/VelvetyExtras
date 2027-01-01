@@ -5,8 +5,10 @@ import com.kacimiamine.velvetyextras.services.VelvetyModule;
 import com.kacimiamine.velvetyextras.services.VelvetyModuleImpl;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Warden;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
+import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.VillagerAcquireTradeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
@@ -33,6 +35,7 @@ public class MendingModule extends VelvetyModuleImpl {
     private String mendingVillagerTradesReplaceItem = "BOOKSHELF";
     private int mendingVillagerTradesReplaceItemCount = 1;
     private int mendingVillagerTradesReplaceItemPrice = 3;
+    private double mendingDroppedByWardenChance = 0.0D;
 
     @Override
     protected void loadConfigValues() {
@@ -42,6 +45,7 @@ public class MendingModule extends VelvetyModuleImpl {
         mendingVillagerTradesReplaceItem = getString("mending.villager-trades.replace.item", mendingVillagerTradesReplaceItem).toUpperCase();
         mendingVillagerTradesReplaceItemCount = Math.max(0, getInt("mending.villager-trades.replace.count", mendingVillagerTradesReplaceItemCount));
         mendingVillagerTradesReplaceItemPrice = Math.max(0, getInt("mending.villager-trades.replace.price", mendingVillagerTradesReplaceItemPrice));
+        mendingDroppedByWardenChance = getDouble("mending.dropped-by.warden", mendingDroppedByWardenChance);
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -64,5 +68,17 @@ public class MendingModule extends VelvetyModuleImpl {
                 recipe.hasExperienceReward(), recipe.getVillagerExperience(), recipe.getPriceMultiplier());
         newRecipe.setIngredients(List.of(new ItemStack(Material.EMERALD, mendingVillagerTradesReplaceItemPrice)));
         event.setRecipe(newRecipe);
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
+    public void onWardenDeath(EntityDeathEvent event) {
+        if (mendingDroppedByWardenChance == 0.0D) return;
+        if (!(event.getEntity() instanceof Warden)) return;
+        if (mendingDroppedByWardenChance <= Math.random()) return;
+        ItemStack mendingBook = new ItemStack(Material.ENCHANTED_BOOK, 1);
+        EnchantmentStorageMeta bookMeta = (EnchantmentStorageMeta) mendingBook.getItemMeta();
+        bookMeta.addStoredEnchant(Enchantment.MENDING, 1, true);
+        mendingBook.setItemMeta(bookMeta);
+        event.getDrops().add(mendingBook);
     }
 }

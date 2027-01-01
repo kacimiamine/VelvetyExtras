@@ -71,6 +71,12 @@ public class VelvetyConfigManager {
         return def;
     }
 
+    public double getDouble(YamlConfiguration config, String path, double def) {
+        if (config.isSet(path)) return config.getDouble(path);
+        config.set(path, def);
+        return def;
+    }
+
     public int getInt(YamlConfiguration config, String path, int def) {
         if (config.isSet(path)) return config.getInt(path);
         config.set(path, def);
